@@ -1,0 +1,9 @@
+# Inclui apenas arquivos-fonte, documentação e regras do Git.
+*
+!*/
+!*.tex
+!*.md
+!.gitignore
+
+# Exclui também o conteúdo das pastas geradas pelo latexmk.
+latex-files-*/

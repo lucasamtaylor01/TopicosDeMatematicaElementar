@@ -1,0 +1,78 @@
+% Modelo para a resolução de um exercício.
+% Copie para VOLUME_XX/CAPITULO_XX/SECAO_XX/exXX.tex e preencha os dados abaixo.
+% Exemplo: latexmk -pdf -jobname=solution_ex01 -auxdir=latex-files-ex01 -outdir=. ex01.tex
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Dados do exercício (edite aqui) ----------
+\newcommand{\volume}{1}
+\newcommand{\capitulo}{1}
+\newcommand{\secao}{1}
+\newcommand{\numeroexercicio}{1}
+\newcommand{\autor}{lucasamtaylor01}
+
+% ---------- Pacotes ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazilian]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.5cm,headheight=14pt]{geometry}
+\usepackage{mathtools,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- Cabeçalho e rodapé ----------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Vol.~\volume, Cap.~\capitulo, Seção~\secao}
+\rhead{\autor}
+\cfoot{\thepage}
+
+% ---------- Ambientes ----------
+% Itens (a), (b), (c), ...
+\newlist{itens}{enumerate}{1}
+\setlist[itens]{label=\textbf{(\alph*)},leftmargin=*}
+
+% Resultados auxiliares; demonstre-os com \begin{proof} ... \end{proof}
+\newtheorem{lema}{Lema}
+\newtheorem*{afirmacao}{Afirmação}
+\theoremstyle{remark}
+\newtheorem*{obs}{Observação}
+
+% ---------- Comandos ----------
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}     % \abs{x}, \abs*{\frac{a}{b}}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}
+\DeclareMathOperator{\mdc}{mdc}
+\DeclareMathOperator{\mmc}{mmc}
+\newcommand{\resposta}[1]{\boxed{#1}}             % resposta final, no modo matemático
+
+\title{Tópicos de Matemática Elementar\\[4pt]
+  \large Volume~\volume, Capítulo~\capitulo, Seção~\secao\\
+  Exercício~\numeroexercicio}
+\author{\autor}
+\date{\today}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+% ---------- Exemplo (substitua pela resolução do exercício) ----------
+
+Completando quadrados em $x^2 - 6x + 5 = 0$, obtemos
+\begin{align*}
+  (x-3)^2 = 4 &\iff \abs{x-3} = 2 \\
+              &\iff x = 1 \text{ ou } x = 5.
+\end{align*}
+Portanto, o conjunto solução é
+\[
+  \resposta{S = \{1, 5\}}.
+\]
+
+\end{document}
