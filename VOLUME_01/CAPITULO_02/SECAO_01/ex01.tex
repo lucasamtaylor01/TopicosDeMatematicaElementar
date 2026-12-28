@@ -5,7 +5,7 @@
 
 % ---------- Dados do exercício (edite aqui) ----------
 \newcommand{\volume}{1}
-\newcommand{\capitulo}{1}
+\newcommand{\capitulo}{2}
 \newcommand{\secao}{1}
 \newcommand{\numeroexercicio}{1}
 \newcommand{\autor}{lucasamtaylor01}
@@ -34,6 +34,9 @@
 % Itens (a), (b), (c), ...
 \newlist{itens}{enumerate}{1}
 \setlist[itens]{label=\textbf{(\alph*)},leftmargin=*}
+% Partes (i), (ii), ... dentro de um item
+\newlist{partes}{enumerate}{1}
+\setlist[partes]{label=(\roman*),leftmargin=*}
 
 % Resultados auxiliares; demonstre-os com \begin{proof} ... \end{proof}
 \newtheorem{lema}{Lema}
@@ -63,16 +66,86 @@
 \maketitle
 \thispagestyle{fancy}
 
-% ---------- Exemplo (substitua pela resolução do exercício) ----------
+% ---------- Resolução ----------
 
-Completando quadrados em $x^2 - 6x + 5 = 0$, obtemos
-\begin{align*}
-  (x-3)^2 = 4 &\iff \abs{x-3} = 2 \\
-              &\iff x = 1 \text{ ou } x = 5.
-\end{align*}
-Portanto, o conjunto solução é
-\[
-  \resposta{S = \{1, 5\}}.
-\]
+\begin{itens}
+  \item $x^2 - y^2 = (x-y)(x+y)$
+
+  \textbf{Demonstração.}
+  \begin{align*}
+    x^2 - y^2 &= x^2 - y^2 + 0, && \text{elemento neutro da adição} \\
+              &= x^2 - y^2 + (xy - xy), && \text{elemento oposto da adição} \\
+              &= x^2 + xy - y^2 - xy, && \text{comutatividade da adição} \\
+              &= x(x+y) - y(y+x), && \text{distributividade do produto em relação à adição} \\
+              &= (x+y)(x-y), && \text{distributividade do produto em relação à adição}
+  \end{align*}
+  Assim,
+  \begin{equation*}
+    x^2 - y^2 = (x+y)(x-y) \tag*{q.e.d.}
+  \end{equation*}
+
+  \item $(x \pm y)^2 = x^2 \pm 2xy + y^2$
+
+  Vamos dividir a demonstração em duas partes.
+  \begin{partes}
+    \item $\vdash (x+y)^2 = x^2 + 2xy + y^2$
+    \begin{align*}
+      (x+y)^2 &= (x+y)(x+y), && \text{definição de potência} \\
+              &= x^2 + xy + yx + y^2, && \text{distributividade do produto em relação à adição} \\
+              &= x^2 + xy + xy + y^2, && \text{comutatividade do produto} \\
+              &= x^2 + 2xy + y^2.
+    \end{align*}
+
+    \item $\vdash (x-y)^2 = x^2 - 2xy + y^2$
+    \begin{align*}
+      (x-y)^2 &= (x-y)(x-y), && \text{definição de potência} \\
+              &= x^2 - xy - yx + y^2, && \text{distributividade do produto em relação à adição} \\
+              &= x^2 - xy - xy + y^2, && \text{comutatividade do produto} \\
+              &= x^2 - 2xy + y^2.
+    \end{align*}
+  \end{partes}
+  A partir de (i) e (ii), segue que:
+  \begin{equation*}
+    (x \pm y)^2 = x^2 \pm 2xy + y^2 \tag*{q.e.d.}
+  \end{equation*}
+
+  \item $x^3 \pm y^3 = (x \pm y)(x^2 \mp xy + y^2)$.
+
+  Vamos dividir a demonstração em duas partes:
+  \begin{partes}
+    \item
+    $\begin{aligned}[t]
+      x^3 + y^3 &= (x^3 + y^3) + 0 + 0, && \text{elemento neutro da adição} \\
+                &= (x^3 + y^3) + (x^2y - x^2y) \\
+                &\quad + (xy^2 - xy^2), && \text{elemento oposto da adição} \\
+                &= x^3 - x^2y + xy^2 \\
+                &\quad + y^3 + x^2y - xy^2, && \text{comutatividade da adição} \\
+                &= x(x^2 - xy + y^2) \\
+                &\quad + y(x^2 - xy + y^2), && \text{distributividade do produto em relação à adição} \\
+                &= (x+y)(x^2 - xy + y^2), && \text{distributividade do produto em relação à adição}
+    \end{aligned}$
+
+    \item
+    $\begin{aligned}[t]
+      x^3 - y^3 &= (x^3 - y^3) + 0 + 0, && \text{elemento neutro da adição} \\
+                &= (x^3 - y^3) + (x^2y - x^2y) \\
+                &\quad + (xy^2 - xy^2), && \text{elemento oposto da adição} \\
+                &= x^3 + x^2y + xy^2 \\
+                &\quad - y^3 - x^2y - xy^2, && \text{comutatividade da adição} \\
+                &= x(x^2 + xy + y^2) \\
+                &\quad - y(x^2 + xy + y^2), && \text{distributividade do produto em relação à adição} \\
+                &= (x-y)(x^2 + xy + y^2), && \text{distributividade do produto em relação à adição}
+    \end{aligned}$
+
+    Assim,
+    \begin{equation*}
+      x^3 - y^3 = (x-y)(x^2 + xy + y^2)
+    \end{equation*}
+  \end{partes}
+  Por (i) e (ii), segue
+  \begin{equation*}
+    x^3 \pm y^3 = (x \pm y)(x^2 \mp xy + y^2). \tag*{q.e.d.}
+  \end{equation*}
+\end{itens}
 
 \end{document}
