@@ -1,0 +1,109 @@
+% Modelo para a resolução de um exercício.
+% Copie para VOLUME_XX/CAPITULO_XX/SECAO_XX/exXX.tex e preencha os dados abaixo.
+% Exemplo: latexmk -pdf -jobname=solution_ex01 -auxdir=latex-files-ex01 -outdir=. ex01.tex
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Dados do exercício (edite aqui) ----------
+\newcommand{\volume}{1}
+\newcommand{\capitulo}{2}
+\newcommand{\secao}{1}
+\newcommand{\numeroexercicio}{3}
+\newcommand{\autor}{lucasamtaylor01}
+
+% ---------- Pacotes ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazilian]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.5cm,headheight=14pt]{geometry}
+\usepackage{mathtools,amssymb,amsthm}
+\usepackage{cancel}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- Cabeçalho e rodapé ----------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Vol.~\volume, Cap.~\capitulo, Seção~\secao}
+\rhead{\autor}
+\cfoot{\thepage}
+
+% ---------- Ambientes ----------
+% Itens (a), (b), (c), ...
+\newlist{itens}{enumerate}{1}
+\setlist[itens]{label=\textbf{(\alph*)},leftmargin=*}
+
+% Resultados auxiliares; demonstre-os com \begin{proof} ... \end{proof}
+\newtheorem{lema}{Lema}
+\newtheorem*{afirmacao}{Afirmação}
+\theoremstyle{remark}
+\newtheorem*{obs}{Observação}
+
+% ---------- Comandos ----------
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}     % \abs{x}, \abs*{\frac{a}{b}}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}
+\DeclareMathOperator{\mdc}{mdc}
+\DeclareMathOperator{\mmc}{mmc}
+\newcommand{\resposta}[1]{\boxed{#1}}             % resposta final, no modo matemático
+
+\title{Tópicos de Matemática Elementar\\[4pt]
+  \large Volume~\volume, Capítulo~\capitulo, Seção~\secao\\
+  Exercício~\numeroexercicio}
+\author{\autor}
+\date{\today}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+% ---------- Resolução ----------
+
+\begin{equation*}
+  \left(\frac{b}{a}\right)^2 = \left(\frac{1-b}{1-a}\right)^2
+  \Rightarrow \left(\frac{b}{a}\right)^2 - \left(\frac{1-b}{1-a}\right)^2 = 0
+\end{equation*}
+Pelo produto notável $x^2 - y^2 = (x+y)(x-y)$, temos:
+\begin{equation*}
+  \left[\left(\frac{b}{a}\right) + \left(\frac{1-b}{1-a}\right)\right] \cdot
+  \left[\left(\frac{b}{a}\right) - \left(\frac{1-b}{1-a}\right)\right] = 0
+\end{equation*}
+\begin{equation*}
+  \left[\frac{b(1-a) + a(1-b)}{a(1-a)}\right] \cdot
+  \left[\frac{b(1-a) - a(1-b)}{a(1-a)}\right] = 0
+\end{equation*}
+\begin{equation*}
+  \left[\frac{b - ab + a - ab}{a(1-a)}\right] \cdot
+  \left[\frac{b - \cancel{ab} - a + \cancel{ab}}{a(1-a)}\right] = 0
+\end{equation*}
+\begin{equation*}
+  \left[\frac{(b+a) - 2ab}{a(1-a)}\right] \cdot
+  \left[\frac{b-a}{a(1-a)}\right] = 0.
+\end{equation*}
+Considerando $\dfrac{b-a}{a(1-a)} = 0$, temos
+\begin{equation*}
+  \frac{b-a}{a(1-a)} = 0 \Rightarrow b - a = 0 \therefore a = b
+\end{equation*}
+O que contraria as hipóteses.
+
+Para $\dfrac{b+a-2ab}{a(1-a)} = 0$, segue:
+\begin{equation*}
+  \frac{b+a-2ab}{a(1-a)} = 0 \Rightarrow b + a - 2ab = 0
+\end{equation*}
+\begin{equation}
+  \therefore a + b = 2ab. \label{eq:soma-produto}
+\end{equation}
+Queremos definir $\dfrac{1}{a} + \dfrac{1}{b}$. Desenvolvendo, temos:
+\begin{equation*}
+  \frac{1}{a} + \frac{1}{b} = \frac{b+a}{ab} = \frac{2ab}{ab} = 2.
+\end{equation*}
+
+\end{document}
+
