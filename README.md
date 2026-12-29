@@ -1,4 +1,6 @@
-# 📘 Resoluções dos livros *Tópicos de Matemática Elementar*
+# 📘 Tópicos de Matemática Elementar
+
+## 📝 Descrição
 
 Resoluções **não oficiais** dos exercícios da coleção *Tópicos de Matemática Elementar*, de Antonio Caminha Muniz Neto, publicada pela Sociedade Brasileira de Matemática (SBM).
 
@@ -7,6 +9,14 @@ Todas as resoluções foram escritas por mim. Erros e sugestões são bem-vindos
 ## 🤖 Revisão com IA
 
 As resoluções são corrigidas com o auxílio de inteligência artificial. Mesmo assim, ainda podem conter erros, então leia com senso crítico.
+
+## ⚙️ Instalação
+
+1. Clonar o repositório
+   ```bash
+   git clone https://github.com/lucasamtaylor01/TopicosDeMatematicaElementar.git
+   ```
+2. Instalar uma distribuição LaTeX (como [TeX Live](https://tug.org/texlive/) ou [MiKTeX](https://miktex.org/)) ou usar o [Overleaf](https://www.overleaf.com/), que dispensa instalação.
 
 ## 📖 Como usar
 
